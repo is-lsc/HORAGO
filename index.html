@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#4353d8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Mi día" />
+  <title>Mi día - Rutina Diaria</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- PANTALLA 1: MI DÍA (HOME) -->
+    <main id="screen-home" class="screen active">
+      <header class="home-header">
+        <span class="eyebrow">TU ESPACIO DIARIO</span>
+        <h1>Mi día</h1>
+      </header>
+
+      <section class="day-summary-card">
+        <div class="day-summary-top">
+          <div>
+            <h2 id="current-day-name">Lunes</h2>
+            <p class="day-subtitle">Un buen día para avanzar</p>
+          </div>
+          <span id="progress-badge" class="progress-badge">0 de 0</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </section>
+
+      <section class="activities-section">
+        <div class="section-header">
+          <h3>Tus actividades</h3>
+          <span id="total-count" class="total-label">0 EN TOTAL</span>
+        </div>
+        <div id="activities-list" class="activities-list"></div>
+      </section>
+
+      <div class="bottom-action-bar">
+        <button id="btn-open-new" class="btn-primary" type="button">Agregar actividad</button>
+      </div>
+    </main>
+
+    <!-- PANTALLA 2: NUEVA ACTIVIDAD -->
+    <section id="screen-new" class="screen">
+      <header class="form-header">
+        <button id="btn-back-home" class="back-link" type="button">← Mi día</button>
+        <h1>Nueva actividad</h1>
+      </header>
+
+      <form id="activity-form" class="activity-form">
+        <div class="form-group">
+          <label for="input-title">Título</label>
+          <input
+            type="text"
+            id="input-title"
+            placeholder="Ej. Ejercicio de mañana"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="input-goal">Objetivo o meta</label>
+          <input
+            type="text"
+            id="input-goal"
+            placeholder="Ej. Empezar el día con energía"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Repetir</label>
+          <p class="field-hint">Elige los días de la semana</p>
+          <div id="days-selector" class="days-selector">
+            <button type="button" class="day-pill active" data-day="1">L</button>
+            <button type="button" class="day-pill" data-day="2">M</button>
+            <button type="button" class="day-pill active" data-day="3">M</button>
+            <button type="button" class="day-pill" data-day="4">J</button>
+            <button type="button" class="day-pill active" data-day="5">V</button>
+            <button type="button" class="day-pill" data-day="6">S</button>
+            <button type="button" class="day-pill" data-day="0">D</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Horario</label>
+          <p class="field-hint">Define cuándo empieza y termina</p>
+          <div class="time-grid">
+            <div class="time-box">
+              <span class="time-box-label">Comienza</span>
+              <input type="time" id="input-start" value="07:00" required />
+            </div>
+            <div class="time-box">
+              <span class="time-box-label">Termina</span>
+              <input type="time" id="input-end" value="08:00" required />
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-action-bar">
+          <button type="submit" class="btn-primary">Guardar actividad</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- PANTALLA 3: AVISO DE INICIO -->
+    <section id="screen-start-reminder" class="screen fullscreen-indigo">
+      <button class="close-reminder" data-close-reminder type="button" aria-label="Cerrar">✕</button>
+      <div class="reminder-center">
+        <span class="reminder-badge">ES HORA DE EMPEZAR</span>
+        <h2 id="start-reminder-title" class="reminder-title">Ejercicio de mañana</h2>
+        <div class="reminder-divider"></div>
+        <span class="reminder-goal-label">TU OBJETIVO</span>
+        <p id="start-reminder-goal" class="reminder-goal-text">Empezar el día con energía</p>
+      </div>
+    </section>
+
+    <!-- PANTALLA 4: AVISO DE FINALIZACIÓN -->
+    <section id="screen-end-reminder" class="screen fullscreen-indigo">
+      <button class="close-reminder" data-close-reminder type="button" aria-label="Cerrar">✕</button>
+      <div class="reminder-center">
+        <span class="reminder-badge">HORA DE FINALIZAR</span>
+        <h2 id="end-reminder-title" class="reminder-title">Ejercicio de mañana</h2>
+        <div class="reminder-divider"></div>
+        <span class="reminder-goal-label">TU OBJETIVO</span>
+        <p id="end-reminder-goal" class="reminder-goal-text">Empezar el día con energía</p>
+      </div>
+      <div class="reminder-footer">
+        <button id="btn-complete-activity" class="btn-white" type="button">
+          Sí, cumplí mi actividad
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
